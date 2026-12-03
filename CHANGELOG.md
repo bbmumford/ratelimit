@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.3.0](https://github.com/bbmumford/ratelimit/compare/v0.2.0...v0.3.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* remove ModeSlidingWindow and ModeFixed, modes the limiter never implemented
+
+### Code Refactoring
+
+* remove ModeSlidingWindow and ModeFixed, modes the limiter never implemented ([e469de8](https://github.com/bbmumford/ratelimit/commit/e469de8f27409698209c2f294f1ab6aebbc6adf4))
+
 ## [0.2.0](https://github.com/bbmumford/ratelimit/compare/v0.1.0...v0.2.0) (2026-11-28)
 
 

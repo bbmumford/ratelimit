@@ -8,16 +8,11 @@ import (
 	"time"
 )
 
-// RateLimitMode names the algorithm. Only ModeTokenBucket is implemented by this in-memory
-// limiter; the sliding-window/fixed modes are the (deferred) store-backed variant and are kept
-// as declared constants for config compatibility.
+// RateLimitMode names the algorithm. This in-memory limiter implements ModeTokenBucket; window
+// limiting over a shared store is AllowWindow's (window.go).
 type RateLimitMode string
 
-const (
-	ModeTokenBucket   RateLimitMode = "token_bucket"
-	ModeSlidingWindow RateLimitMode = "sliding_window"
-	ModeFixed         RateLimitMode = "fixed_window"
-)
+const ModeTokenBucket RateLimitMode = "token_bucket"
 
 // RateLimitConfig configures a named rate limit. Dimensions are OPAQUE labels — the limiter
 // does not interpret them; the consumer decides what "tenant"/"user"/"ip" mean by populating

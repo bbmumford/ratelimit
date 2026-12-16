@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.0](https://github.com/bbmumford/ratelimit/compare/v0.3.0...v0.4.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* RateLimitConfig has no Mode field and RateLimitMode and ModeTokenBucket are gone; a config that set Mode: ModeTokenBucket drops that line and limits as before.
+
+### Code Refactoring
+
+* remove RateLimitConfig.Mode, RateLimitMode and ModeTokenBucket ([63f89e3](https://github.com/bbmumford/ratelimit/commit/63f89e3e9ced523cbad426645586d140f16adce0))
+
 ## [0.3.0](https://github.com/bbmumford/ratelimit/compare/v0.2.0...v0.3.0) (2026-12-03)
 
 

@@ -15,7 +15,6 @@ func newLimiter(t *testing.T, name string, capacity int, dims []string) *ratelim
 	rl := ratelimit.NewRateLimiter()
 	t.Cleanup(rl.Stop)
 	if err := rl.Register(name, &ratelimit.RateLimitConfig{
-		Mode:       ratelimit.ModeTokenBucket,
 		Capacity:   capacity,
 		RefillRate: 0,
 		Interval:   time.Minute,
@@ -181,7 +180,7 @@ func TestLimit_NoHeadersWhenNoLimitApplied(t *testing.T) {
 	rl := ratelimit.NewRateLimiter()
 	t.Cleanup(rl.Stop)
 	if err := rl.Register("api", &ratelimit.RateLimitConfig{
-		Mode: ratelimit.ModeTokenBucket, Capacity: 1, Interval: time.Minute,
+		Capacity: 1, Interval: time.Minute,
 		Skip: func(*ratelimit.RateLimitContext) bool { return true },
 	}); err != nil {
 		t.Fatalf("rl.Register: %v", err)
@@ -245,7 +244,7 @@ func TestMustLimit_PanicsOnWiringMistake(t *testing.T) {
 func TestLimit_AnUnjudgedRequestIsRefusedUnlessFailOpen(t *testing.T) {
 	rl := ratelimit.NewRateLimiterWithBounds(time.Hour, 1)
 	defer rl.Stop()
-	if err := rl.Register("login", &ratelimit.RateLimitConfig{Mode: ratelimit.ModeTokenBucket, Capacity: 1, RefillRate: 1,
+	if err := rl.Register("login", &ratelimit.RateLimitConfig{Capacity: 1, RefillRate: 1,
 		Interval: time.Hour, Dimensions: []string{"ip"}}); err != nil {
 		t.Fatalf("rl.Register: %v", err)
 	}

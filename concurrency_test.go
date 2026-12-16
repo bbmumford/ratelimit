@@ -14,7 +14,7 @@ import (
 func TestRateLimiter_ConcurrentRequestsOnOneBucketDoNotRace(t *testing.T) {
 	rl := NewRateLimiterWithMaxAge(time.Hour)
 	defer rl.Stop()
-	if err := rl.Register("root", &RateLimitConfig{Mode: ModeTokenBucket, Capacity: 1000, RefillRate: 1000, Interval: time.Second, Dimensions: []string{"ip"}}); err != nil {
+	if err := rl.Register("root", &RateLimitConfig{Capacity: 1000, RefillRate: 1000, Interval: time.Second, Dimensions: []string{"ip"}}); err != nil {
 		t.Fatalf("rl.Register: %v", err)
 	}
 	ctx := ctxWith(map[string]string{"ip": "203.0.113.7"})
@@ -61,7 +61,7 @@ func TestRateLimiter_EvictStaleKeepsATouchedBucketAndDropsAnUntouchedOne(t *test
 	rl := NewRateLimiterWithMaxAge(maxAge)
 	defer rl.Stop()
 	// Refills within the sleep below, so the idle bucket is back at capacity when swept.
-	if err := rl.Register("op", &RateLimitConfig{Mode: ModeTokenBucket, Capacity: 2, RefillRate: 1000, Interval: time.Second, Dimensions: []string{"k"}}); err != nil {
+	if err := rl.Register("op", &RateLimitConfig{Capacity: 2, RefillRate: 1000, Interval: time.Second, Dimensions: []string{"k"}}); err != nil {
 		t.Fatalf("rl.Register: %v", err)
 	}
 	touched := ctxWith(map[string]string{"k": "touched"})

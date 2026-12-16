@@ -75,7 +75,6 @@ func (k *Keyed) Set(name string, rate, burst int, interval time.Duration) {
 	// positive; rl is not nil here and the interval was checked above. Were it
 	// ever to refuse, the name is declared invalid and refuses every request.
 	if err := k.rl.Register(name, &RateLimitConfig{
-		Mode:       ModeTokenBucket,
 		Capacity:   burst,
 		RefillRate: rate,
 		Interval:   interval,

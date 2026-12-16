@@ -12,7 +12,7 @@ import (
 func TestAZeroIntervalOrWindowKeepsTheLimit(t *testing.T) {
 	rl := NewRateLimiterWithMaxAge(time.Hour)
 	defer rl.Stop()
-	if err := rl.Register("op", &RateLimitConfig{Mode: ModeTokenBucket, Capacity: 1, RefillRate: 1, Interval: 0, Dimensions: []string{"k"}}); !errors.Is(err, ErrInvalidConfig) {
+	if err := rl.Register("op", &RateLimitConfig{Capacity: 1, RefillRate: 1, Interval: 0, Dimensions: []string{"k"}}); !errors.Is(err, ErrInvalidConfig) {
 		t.Fatalf("Register of a zero interval answered %v, want ErrInvalidConfig", err)
 	}
 	allowed := 0

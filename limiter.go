@@ -8,17 +8,12 @@ import (
 	"time"
 )
 
-// RateLimitMode names the algorithm. This in-memory limiter implements ModeTokenBucket; window
-// limiting over a shared store is AllowWindow's (window.go).
-type RateLimitMode string
-
-const ModeTokenBucket RateLimitMode = "token_bucket"
-
-// RateLimitConfig configures a named rate limit. Dimensions are OPAQUE labels — the limiter
-// does not interpret them; the consumer decides what "tenant"/"user"/"ip" mean by populating
-// the matching keys in RateLimitContext.Dimensions.
+// RateLimitConfig configures a named token-bucket limit: Capacity tokens per bucket, RefillRate
+// of them restored each Interval. Window limiting over a shared store is AllowWindow's
+// (window.go). Dimensions are OPAQUE labels — the limiter does not interpret them; the consumer
+// decides what "tenant"/"user"/"ip" mean by populating the matching keys in
+// RateLimitContext.Dimensions.
 type RateLimitConfig struct {
-	Mode       RateLimitMode
 	Capacity   int
 	RefillRate int
 	Interval   time.Duration

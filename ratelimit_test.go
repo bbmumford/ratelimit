@@ -49,7 +49,7 @@ func TestTokenBucket_AllowN(t *testing.T) {
 }
 
 func cfg(dims ...string) *RateLimitConfig {
-	return &RateLimitConfig{Mode: ModeTokenBucket, Capacity: 2, RefillRate: 2, Interval: time.Minute, Dimensions: dims}
+	return &RateLimitConfig{Capacity: 2, RefillRate: 2, Interval: time.Minute, Dimensions: dims}
 }
 
 func ctxWith(m map[string]string) *RateLimitContext { return &RateLimitContext{Dimensions: m} }
